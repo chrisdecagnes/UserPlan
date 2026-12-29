@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Asleep",
+    "fr": "Endormi",
+    "nl": "Slaapt",
+    "de": "Schläft"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/asleep.svg",
+  "insightsTitleTrue": {
+    "en": "Fell asleep",
+    "fr": "Endormi",
+    "nl": "In slaap gevallen",
+    "de": "Eingeschlafen"
+  },
+  "insightsTitleFalse": {
+    "en": "Woke up",
+    "fr": "Réveillé",
+    "nl": "Wakker geworden",
+    "de": "Aufgewacht"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "title": {
+    "en": "Today !{{is|is not}} a school holiday",
+    "fr": "Aujourd'hui !{{est|n'est pas}} un jour de vacances scolaires",
+    "nl": "Vandaag !{{is|is geen}} schoolvakantie",
+    "de": "Heute !{{sind|sind keine}} Schulferien"
+  },
+  "hint": {
+    "en": "Zone chosen in UserPlan's settings.",
+    "fr": "Zone choisie dans les réglages de UserPlan.",
+    "nl": "Zone gekozen in de instellingen van UserPlan.",
+    "de": "In den Einstellungen von UserPlan gewählte Zone."
+  }
+}

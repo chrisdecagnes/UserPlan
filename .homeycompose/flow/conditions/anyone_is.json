@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "At least one user !{{is|is not}} …",
+    "fr": "Au moins un utilisateur !{{est|n'est pas}} …",
+    "nl": "Minstens één gebruiker !{{is|is niet}} …",
+    "de": "Mindestens ein Benutzer !{{ist|ist nicht}} …"
+  },
+  "titleFormatted": {
+    "en": "At least one user !{{is|is not}} [[state]]",
+    "fr": "Au moins un utilisateur !{{est|n'est pas}} [[state]]",
+    "nl": "Minstens één gebruiker !{{is|is niet}} [[state]]",
+    "de": "Mindestens ein Benutzer !{{ist|ist nicht}} [[state]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "fr": "État",
+        "nl": "Status",
+        "de": "Status"
+      },
+      "values": [
+        {
+          "id": "telework",
+          "title": {
+            "en": "working from home",
+            "fr": "en télétravail",
+            "nl": "aan het thuiswerken",
+            "de": "im Homeoffice"
+          }
+        },
+        {
+          "id": "holiday",
+          "title": {
+            "en": "on holiday",
+            "fr": "en congés",
+            "nl": "met vakantie",
+            "de": "im Urlaub"
+          }
+        },
+        {
+          "id": "asleep",
+          "title": {
+            "en": "asleep",
+            "fr": "endormi",
+            "nl": "in slaap",
+            "de": "am Schlafen"
+          }
+        },
+        {
+          "id": "present",
+          "title": {
+            "en": "home",
+            "fr": "présent",
+            "nl": "thuis",
+            "de": "zu Hause"
+          }
+        }
+      ]
+    }
+  ]
+}

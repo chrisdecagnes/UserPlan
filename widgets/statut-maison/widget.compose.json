@@ -1,0 +1,66 @@
+{
+  "name": {
+    "en": "Home status",
+    "fr": "Statut maison",
+    "nl": "Huisstatus",
+    "de": "Hausstatus"
+  },
+  "height": 180,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "show_header",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show the house mode and counters",
+        "fr": "Afficher le mode général et les compteurs",
+        "nl": "Huismodus en tellers tonen",
+        "de": "Hausmodus und Zähler anzeigen"
+      }
+    },
+    {
+      "id": "show_next",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show the next change",
+        "fr": "Afficher le prochain changement",
+        "nl": "Volgende wijziging tonen",
+        "de": "Nächste Änderung anzeigen"
+      }
+    },
+    {
+      "id": "only_remote",
+      "type": "checkbox",
+      "value": false,
+      "title": {
+        "en": "Only show users teleworking",
+        "fr": "N’afficher que les utilisateurs en télétravail",
+        "nl": "Alleen thuiswerkers tonen",
+        "de": "Nur Benutzer im Homeoffice anzeigen"
+      }
+    },
+    {
+      "id": "allow_force",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Tap an icon to force the state",
+        "fr": "Toucher une icône force l’état",
+        "nl": "Tik op een pictogram om de status te forceren",
+        "de": "Symbol antippen erzwingt den Zustand"
+      }
+    }
+  ],
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "force": {
+      "method": "POST",
+      "path": "/users/:id/force"
+    }
+  }
+}

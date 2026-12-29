@@ -1,0 +1,26 @@
+{
+  "name": "fr.cpistre.userplan",
+  "version": "1.0.1",
+  "description": "UserPlan : télétravail, congés, sommeil et présence de chaque habitant pour Homey (SDK 3)",
+  "main": "app.js",
+  "license": "GPL-3.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "compose": "python3 scripts/compose.py",
+    "validate": "homey app validate --level publish",
+    "run": "homey app run",
+    "install-homey": "homey app install",
+    "publish-homey": "homey app publish",
+    "bench": "node bench/server.js 8124 fr",
+    "check-ui": "node bench/check.js",
+    "check-widget": "node bench/widget.js",
+    "images": "python3 scripts/images.py && node bench/images.js"
+  },
+  "dependencies": {
+    "homey-api": "^3.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "triggers": [
+    {
+      "id": "state_changed",
+      "title": {
+        "en": "A state changes",
+        "fr": "Un état change",
+        "nl": "Een status verandert",
+        "de": "Ein Status ändert sich"
+      },
+      "titleFormatted": {
+        "en": "[[change]] [[state]]",
+        "fr": "[[change]] [[state]]",
+        "nl": "[[change]] [[state]]",
+        "de": "[[change]] [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "change",
+          "title": {
+            "en": "Change",
+            "fr": "Changement",
+            "nl": "Wijziging",
+            "de": "Änderung"
+          },
+          "values": [
+            {
+              "id": "start",
+              "title": {
+                "en": "starts",
+                "fr": "commence",
+                "nl": "begint",
+                "de": "beginnt"
+              }
+            },
+            {
+              "id": "stop",
+              "title": {
+                "en": "stops",
+                "fr": "termine",
+                "nl": "stopt",
+                "de": "beendet"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "values": [
+            {
+              "id": "telework",
+              "title": {
+                "en": "telework",
+                "fr": "le télétravail",
+                "nl": "thuiswerk",
+                "de": "Homeoffice"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "holiday",
+                "fr": "les congés",
+                "nl": "vakantie",
+                "de": "Urlaub"
+              }
+            },
+            {
+              "id": "asleep",
+              "title": {
+                "en": "sleep",
+                "fr": "le sommeil",
+                "nl": "slaap",
+                "de": "Schlaf"
+              }
+            },
+            {
+              "id": "present",
+              "title": {
+                "en": "presence",
+                "fr": "la présence",
+                "nl": "aanwezigheid",
+                "de": "Anwesenheit"
+              }
+            }
+          ]
+        }
+      ],
+      "tokens": [
+        {
+          "name": "user",
+          "type": "string",
+          "title": {
+            "en": "User",
+            "fr": "Utilisateur",
+            "nl": "Gebruiker",
+            "de": "Benutzer"
+          },
+          "example": "Christophe"
+        }
+      ]
+    },
+    {
+      "id": "status_changed",
+      "title": {
+        "en": "The status summary changes",
+        "fr": "Le résumé de l'état change",
+        "nl": "De statussamenvatting verandert",
+        "de": "Die Statusübersicht ändert sich"
+      },
+      "tokens": [
+        {
+          "name": "status",
+          "type": "string",
+          "title": {
+            "en": "Status",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "example": "À la maison"
+        },
+        {
+          "name": "user",
+          "type": "string",
+          "title": {
+            "en": "User",
+            "fr": "Utilisateur",
+            "nl": "Gebruiker",
+            "de": "Benutzer"
+          },
+          "example": "Christophe"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "is_state",
+      "title": {
+        "en": "!{{Is|Is not}} …",
+        "fr": "!{{Est|N'est pas}} …",
+        "nl": "!{{Is|Is niet}} …",
+        "de": "!{{Ist|Ist nicht}} …"
+      },
+      "titleFormatted": {
+        "en": "!{{is|is not}} [[state]]",
+        "fr": "!{{est|n'est pas}} [[state]]",
+        "nl": "!{{is|is niet}} [[state]]",
+        "de": "!{{ist|ist nicht}} [[state]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "values": [
+            {
+              "id": "telework",
+              "title": {
+                "en": "working from home",
+                "fr": "en télétravail",
+                "nl": "aan het thuiswerken",
+                "de": "im Homeoffice"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "on holiday",
+                "fr": "en congés",
+                "nl": "met vakantie",
+                "de": "im Urlaub"
+              }
+            },
+            {
+              "id": "asleep",
+              "title": {
+                "en": "asleep",
+                "fr": "endormi",
+                "nl": "in slaap",
+                "de": "am Schlafen"
+              }
+            },
+            {
+              "id": "present",
+              "title": {
+                "en": "home",
+                "fr": "présent",
+                "nl": "thuis",
+                "de": "zu Hause"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "set_state",
+      "title": {
+        "en": "Force a state",
+        "fr": "Forcer un état",
+        "nl": "Een status forceren",
+        "de": "Einen Status erzwingen"
+      },
+      "titleFormatted": {
+        "en": "Force [[state]] [[value]] [[until]]",
+        "fr": "Forcer [[state]] : [[value]] [[until]]",
+        "nl": "[[state]] forceren: [[value]] [[until]]",
+        "de": "[[state]] erzwingen: [[value]] [[until]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "values": [
+            {
+              "id": "telework",
+              "title": {
+                "en": "telework",
+                "fr": "le télétravail",
+                "nl": "thuiswerk",
+                "de": "Homeoffice"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "holiday",
+                "fr": "les congés",
+                "nl": "vakantie",
+                "de": "Urlaub"
+              }
+            },
+            {
+              "id": "asleep",
+              "title": {
+                "en": "sleep",
+                "fr": "le sommeil",
+                "nl": "slaap",
+                "de": "Schlaf"
+              }
+            },
+            {
+              "id": "present",
+              "title": {
+                "en": "presence",
+                "fr": "la présence",
+                "nl": "aanwezigheid",
+                "de": "Anwesenheit"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "value",
+          "title": {
+            "en": "Value",
+            "fr": "Valeur",
+            "nl": "Waarde",
+            "de": "Wert"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "yes",
+                "fr": "oui",
+                "nl": "ja",
+                "de": "ja"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "no",
+                "fr": "non",
+                "nl": "nee",
+                "de": "nein"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "until",
+          "title": {
+            "en": "Until",
+            "fr": "Jusqu'à",
+            "nl": "Tot",
+            "de": "Bis"
+          },
+          "values": [
+            {
+              "id": "next",
+              "title": {
+                "en": "until the schedule's next change",
+                "fr": "jusqu'au prochain changement du programme",
+                "nl": "tot de volgende wijziging van het schema",
+                "de": "bis zur nächsten Änderung des Zeitplans"
+              }
+            },
+            {
+              "id": "midnight",
+              "title": {
+                "en": "until midnight",
+                "fr": "jusqu'à minuit",
+                "nl": "tot middernacht",
+                "de": "bis Mitternacht"
+              }
+            },
+            {
+              "id": "forever",
+              "title": {
+                "en": "until further notice",
+                "fr": "jusqu'à nouvel ordre",
+                "nl": "tot nader order",
+                "de": "bis auf Weiteres"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_state_hours",
+      "title": {
+        "en": "Force a state for…",
+        "fr": "Forcer un état pendant…",
+        "nl": "Een status forceren gedurende…",
+        "de": "Einen Status erzwingen für…"
+      },
+      "titleFormatted": {
+        "en": "Force [[state]] [[value]] for [[hours]] h",
+        "fr": "Forcer [[state]] : [[value]] pendant [[hours]] h",
+        "nl": "[[state]] forceren: [[value]] gedurende [[hours]] u",
+        "de": "[[state]] erzwingen: [[value]] für [[hours]] Std."
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "values": [
+            {
+              "id": "telework",
+              "title": {
+                "en": "telework",
+                "fr": "le télétravail",
+                "nl": "thuiswerk",
+                "de": "Homeoffice"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "holiday",
+                "fr": "les congés",
+                "nl": "vakantie",
+                "de": "Urlaub"
+              }
+            },
+            {
+              "id": "asleep",
+              "title": {
+                "en": "sleep",
+                "fr": "le sommeil",
+                "nl": "slaap",
+                "de": "Schlaf"
+              }
+            },
+            {
+              "id": "present",
+              "title": {
+                "en": "presence",
+                "fr": "la présence",
+                "nl": "aanwezigheid",
+                "de": "Anwesenheit"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "value",
+          "title": {
+            "en": "Value",
+            "fr": "Valeur",
+            "nl": "Waarde",
+            "de": "Wert"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "yes",
+                "fr": "oui",
+                "nl": "ja",
+                "de": "ja"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "no",
+                "fr": "non",
+                "nl": "nee",
+                "de": "nein"
+              }
+            }
+          ]
+        },
+        {
+          "type": "number",
+          "name": "hours",
+          "min": 0.25,
+          "max": 336,
+          "step": 0.25,
+          "placeholder": {
+            "en": "hours",
+            "fr": "heures",
+            "nl": "uren",
+            "de": "Stunden"
+          }
+        }
+      ]
+    },
+    {
+      "id": "set_state_date",
+      "title": {
+        "en": "Force a state until a date",
+        "fr": "Forcer un état jusqu'à une date",
+        "nl": "Een status forceren tot een datum",
+        "de": "Einen Status bis zu einem Datum erzwingen"
+      },
+      "titleFormatted": {
+        "en": "Force [[state]] [[value]] until the end of [[date]]",
+        "fr": "Forcer [[state]] : [[value]] jusqu'au [[date]] inclus",
+        "nl": "[[state]] forceren: [[value]] tot en met [[date]]",
+        "de": "[[state]] erzwingen: [[value]] bis einschließlich [[date]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "state",
+          "title": {
+            "en": "State",
+            "fr": "État",
+            "nl": "Status",
+            "de": "Status"
+          },
+          "values": [
+            {
+              "id": "telework",
+              "title": {
+                "en": "telework",
+                "fr": "le télétravail",
+                "nl": "thuiswerk",
+                "de": "Homeoffice"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "holiday",
+                "fr": "les congés",
+                "nl": "vakantie",
+                "de": "Urlaub"
+              }
+            },
+            {
+              "id": "asleep",
+              "title": {
+                "en": "sleep",
+                "fr": "le sommeil",
+                "nl": "slaap",
+                "de": "Schlaf"
+              }
+            },
+            {
+              "id": "present",
+              "title": {
+                "en": "presence",
+                "fr": "la présence",
+                "nl": "aanwezigheid",
+                "de": "Anwesenheit"
+              }
+            }
+          ]
+        },
+        {
+          "type": "dropdown",
+          "name": "value",
+          "title": {
+            "en": "Value",
+            "fr": "Valeur",
+            "nl": "Waarde",
+            "de": "Wert"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "yes",
+                "fr": "oui",
+                "nl": "ja",
+                "de": "ja"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "no",
+                "fr": "non",
+                "nl": "nee",
+                "de": "nein"
+              }
+            }
+          ]
+        },
+        {
+          "type": "date",
+          "name": "date"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "title": {
+        "en": "Back to schedule",
+        "fr": "Revenir au programme",
+        "nl": "Terug naar schema",
+        "de": "Zurück zum Zeitplan"
+      },
+      "args": []
+    },
+    {
+      "id": "add_holiday",
+      "title": {
+        "en": "Add a holiday",
+        "fr": "Ajouter des congés",
+        "nl": "Vakantie toevoegen",
+        "de": "Urlaub hinzufügen"
+      },
+      "titleFormatted": {
+        "en": "Add a holiday from [[from]] to [[to]], travelling: [[travel]]",
+        "fr": "Ajouter des congés du [[from]] au [[to]], voyage : [[travel]]",
+        "nl": "Vakantie toevoegen van [[from]] tot [[to]], op reis: [[travel]]",
+        "de": "Urlaub vom [[from]] bis [[to]] hinzufügen, verreist: [[travel]]"
+      },
+      "args": [
+        {
+          "type": "date",
+          "name": "from"
+        },
+        {
+          "type": "date",
+          "name": "to"
+        },
+        {
+          "type": "dropdown",
+          "name": "travel",
+          "values": [
+            {
+              "id": "no",
+              "title": {
+                "en": "no",
+                "fr": "non",
+                "nl": "nee",
+                "de": "nein"
+              }
+            },
+            {
+              "id": "yes",
+              "title": {
+                "en": "yes (away)",
+                "fr": "oui (absent)",
+                "nl": "ja (weg)",
+                "de": "ja (abwesend)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_user_mode",
+      "title": {
+        "en": "Set the user mode",
+        "fr": "Changer le mode de l’utilisateur",
+        "nl": "Gebruikersmodus instellen",
+        "de": "Benutzermodus einstellen"
+      },
+      "titleFormatted": {
+        "en": "Set the mode to [[mode]]",
+        "fr": "Passer en mode [[mode]]",
+        "nl": "Modus instellen op [[mode]]",
+        "de": "Modus auf [[mode]] setzen"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "mode",
+          "title": {
+            "en": "Mode",
+            "fr": "Mode",
+            "nl": "Modus",
+            "de": "Modus"
+          },
+          "values": [
+            {
+              "id": "auto",
+              "title": {
+                "en": "Automatic",
+                "fr": "Automatique",
+                "nl": "Automatisch",
+                "de": "Automatisch"
+              }
+            },
+            {
+              "id": "office",
+              "title": {
+                "en": "Office",
+                "fr": "Bureau",
+                "nl": "Kantoor",
+                "de": "Büro"
+              }
+            },
+            {
+              "id": "holiday",
+              "title": {
+                "en": "Holidays",
+                "fr": "Vacances",
+                "nl": "Vakantie",
+                "de": "Urlaub"
+              }
+            },
+            {
+              "id": "telework",
+              "title": {
+                "en": "Telework",
+                "fr": "Télétravail",
+                "nl": "Thuiswerk",
+                "de": "Homeoffice"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "set_enabled",
+      "title": {
+        "en": "Turn the schedule on or off",
+        "fr": "Activer ou désactiver la programmation",
+        "nl": "Schema aan- of uitzetten",
+        "de": "Zeitplan ein- oder ausschalten"
+      },
+      "titleFormatted": {
+        "en": "Schedule: [[enabled]]",
+        "fr": "Programmation : [[enabled]]",
+        "nl": "Schema: [[enabled]]",
+        "de": "Zeitplan: [[enabled]]"
+      },
+      "args": [
+        {
+          "type": "dropdown",
+          "name": "enabled",
+          "title": {
+            "en": "Schedule",
+            "fr": "Programmation",
+            "nl": "Schema",
+            "de": "Zeitplan"
+          },
+          "values": [
+            {
+              "id": "on",
+              "title": {
+                "en": "on",
+                "fr": "activée",
+                "nl": "aan",
+                "de": "ein"
+              }
+            },
+            {
+              "id": "off",
+              "title": {
+                "en": "off",
+                "fr": "désactivée",
+                "nl": "uit",
+                "de": "aus"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

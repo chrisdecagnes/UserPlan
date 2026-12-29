@@ -1,0 +1,83 @@
+{
+  "title": {
+    "en": "Nobody anymore: …",
+    "fr": "Plus personne : …",
+    "nl": "Niemand meer: …",
+    "de": "Niemand mehr: …"
+  },
+  "titleFormatted": {
+    "en": "Nobody anymore for [[state]]",
+    "fr": "Plus personne pour [[state]]",
+    "nl": "Niemand meer voor [[state]]",
+    "de": "Niemand mehr für [[state]]"
+  },
+  "hint": {
+    "en": "The last user leaves this state.",
+    "fr": "Le dernier utilisateur quitte cet état.",
+    "nl": "De laatste gebruiker verlaat deze status.",
+    "de": "Der letzte Benutzer verlässt diesen Status."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "fr": "État",
+        "nl": "Status",
+        "de": "Status"
+      },
+      "values": [
+        {
+          "id": "telework",
+          "title": {
+            "en": "telework",
+            "fr": "le télétravail",
+            "nl": "thuiswerk",
+            "de": "Homeoffice"
+          }
+        },
+        {
+          "id": "holiday",
+          "title": {
+            "en": "holiday",
+            "fr": "les congés",
+            "nl": "vakantie",
+            "de": "Urlaub"
+          }
+        },
+        {
+          "id": "asleep",
+          "title": {
+            "en": "sleep",
+            "fr": "le sommeil",
+            "nl": "slaap",
+            "de": "Schlaf"
+          }
+        },
+        {
+          "id": "present",
+          "title": {
+            "en": "presence",
+            "fr": "la présence",
+            "nl": "aanwezigheid",
+            "de": "Anwesenheit"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "user",
+      "type": "string",
+      "title": {
+        "en": "User",
+        "fr": "Utilisateur",
+        "nl": "Gebruiker",
+        "de": "Benutzer"
+      },
+      "example": "Christophe"
+    }
+  ]
+}

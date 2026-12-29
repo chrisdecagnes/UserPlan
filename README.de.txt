@@ -1,0 +1,3 @@
+UserPlan weiß für jede Person im Haus, ob sie im Homeoffice, im Urlaub, am Schlafen oder zu Hause ist. Legen Sie einmal die übliche Woche jeder Person fest, fügen Sie den Urlaub hinzu, und UserPlan berücksichtigt französische Feiertage und Schulferien. Jede Person erhält ein eigenes Gerät für Ihre Flows, und andere Apps wie ThermoPlan nutzen es, um nur dann zu heizen, wenn jemand da ist.
+
+Etwas kommt dazwischen? Erzwingen Sie einen Zustand für ein paar Stunden oder bis zur nächsten Änderung über das Gerät, das Widget „Hausstatus“ oder einen Flow, oder schalten Sie das ganze Haus mit einem Tippen auf Urlaub.

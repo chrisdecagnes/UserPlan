@@ -1,0 +1,38 @@
+{
+  "1.0.1": {
+    "en": "New Flow card “Force a state until a date”; templates for working from home and outings in the settings. For the Homey App Store review, the Homey API key and the copy of sleep and presence to Homey users are removed (a saved key is deleted); shorter description, new images.",
+    "fr": "Nouvelle carte Flow « Forcer un état jusqu’à une date » ; modèles pour le télétravail et les sorties dans les réglages. Pour la revue du Homey App Store, la clé API Homey et la recopie du sommeil et de la présence dans les utilisateurs Homey sont retirées (une clé enregistrée est effacée) ; description plus courte, nouvelles images.",
+    "nl": "Nieuwe Flow-kaart „Een status forceren tot een datum”; sjablonen voor thuiswerk en uitstapjes in de instellingen. Voor de beoordeling in de Homey App Store zijn de Homey API-sleutel en het kopiëren van slaap en aanwezigheid naar Homey-gebruikers verwijderd (een opgeslagen sleutel wordt gewist); kortere beschrijving, nieuwe afbeeldingen.",
+    "de": "Neue Flow-Karte „Einen Status bis zu einem Datum erzwingen“; Vorlagen für Homeoffice und Abwesenheiten in den Einstellungen. Für die Prüfung im Homey App Store wurden der Homey-API-Schlüssel und die Übernahme von Schlaf und Anwesenheit in Homey-Benutzer entfernt (ein gespeicherter Schlüssel wird gelöscht); kürzere Beschreibung, neue Bilder."
+  },
+  "1.0.0": {
+    "en": "First public version: working from home, holidays (public and school holidays), sleep and presence of each person, exceptions, general mode, native Homey states, \"House status\" widget, Flow cards, in French, English, Dutch and German.",
+    "fr": "Première version publique : télétravail, congés (jours fériés et vacances scolaires), sommeil et présence de chaque habitant, exceptions, mode général, états natifs de Homey, widget « Statut maison », cartes Flow, en français, anglais, néerlandais et allemand.",
+    "nl": "Eerste openbare versie: thuiswerken, vakantie (feestdagen en schoolvakanties), slaap en aanwezigheid van elke bewoner, uitzonderingen, algemene modus, eigen statussen van Homey, widget \"Status van het huis\", Flow-kaarten, in het Frans, Engels, Nederlands en Duits.",
+    "de": "Erste öffentliche Version: Homeoffice, Urlaub (Feiertage und Schulferien), Schlaf und Anwesenheit jedes Bewohners, Ausnahmen, allgemeiner Modus, eigene Status von Homey, Widget „Hausstatus“, Flow-Karten, auf Französisch, Englisch, Niederländisch und Deutsch."
+  },
+  "0.3.1": {
+    "en": "“Home status” widget: larger icons.",
+    "fr": "Widget « Statut maison » : icônes plus grandes.",
+    "nl": "Widget „Huisstatus”: grotere pictogrammen.",
+    "de": "Widget „Hausstatus“: größere Symbole."
+  },
+  "0.3.0": {
+    "en": "“Home status” dashboard widget: house mode, counters, and for each user telework, presence and sleep with the next change; tap an icon to force the state (tap again to go back to the schedule).",
+    "fr": "Widget de tableau de bord « Statut maison » : mode général, compteurs et, pour chaque personne, télétravail, présence et sommeil avec le prochain changement ; toucher une icône force l’état (toucher à nouveau pour revenir au programme).",
+    "nl": "Dashboard-widget „Huisstatus”: huismodus, tellers en per persoon thuiswerk, aanwezigheid en slaap met de volgende wijziging; tik op een pictogram om te forceren.",
+    "de": "Dashboard-Widget „Hausstatus“: Hausmodus, Zähler und pro Person Homeoffice, Anwesenheit und Schlaf mit der nächsten Änderung; Symbol antippen erzwingt den Zustand."
+  },
+  "0.2.0": {
+    "en": "Takes over GestPresence: new interface (Overview with day timelines, Users, Settings), house mode (Automatic / Office / Holidays), user mode (Automatic / Office / Holidays / Telework), schedule on/off per user, “Apply now”, Flow variables per user, new Flow cards for the modes.",
+    "fr": "Reprend GestPresence : nouvelle interface (Aperçu avec frises de la journée, Utilisateurs, Réglages), mode général (Automatique / Bureau / Vacances), mode par utilisateur (Automatique / Bureau / Vacances / Télétravail), programmation activable par utilisateur, « Appliquer maintenant », variables Flow par utilisateur, nouvelles cartes Flow pour les modes.",
+    "nl": "Neemt GestPresence over: nieuwe interface (Overzicht met tijdlijnen, Gebruikers, Instellingen), huismodus (Automatisch / Kantoor / Vakantie), gebruikersmodus, schema aan/uit per gebruiker, „Nu toepassen”, Flow-variabelen per gebruiker, nieuwe Flow-kaarten.",
+    "de": "Übernimmt GestPresence: neue Oberfläche (Übersicht mit Tageszeitleisten, Benutzer, Einstellungen), Hausmodus (Automatisch / Büro / Urlaub), Benutzermodus, Zeitplan pro Benutzer ein/aus, „Jetzt anwenden“, Flow-Variablen pro Benutzer, neue Flow-Karten."
+  },
+  "0.1.0": {
+    "en": "First version: one “User” device per person, with telework, holiday, sleep and presence computed from weekly schedules, holiday periods, French public holidays and (optional) school holidays; manual overrides; Flow cards; copy of asleep/presence to Homey with an API key.",
+    "fr": "Première version : un appareil « Utilisateur » par personne, avec télétravail, congés, sommeil et présence calculés d’après des programmes hebdomadaires, des périodes de congés, les jours fériés français et (en option) les vacances scolaires ; exceptions manuelles ; cartes Flow ; recopie du sommeil et de la présence dans Homey avec une clé API.",
+    "nl": "Eerste versie: één apparaat “Gebruiker” per persoon, met thuiswerk, vakantie, slaap en aanwezigheid berekend uit weekschema's, vakantieperiodes, Franse feestdagen en (optioneel) schoolvakanties; handmatige uitzonderingen; Flow-kaarten; kopiëren van slaap en aanwezigheid naar Homey met een API-sleutel.",
+    "de": "Erste Version: ein Gerät „Benutzer“ pro Person, mit Homeoffice, Urlaub, Schlaf und Anwesenheit aus Wochenplänen, Urlaubszeiträumen, französischen Feiertagen und (optional) Schulferien; manuelle Ausnahmen; Flow-Karten; Übernahme von Schlaf und Anwesenheit in Homey mit einem API-Schlüssel."
+  }
+}

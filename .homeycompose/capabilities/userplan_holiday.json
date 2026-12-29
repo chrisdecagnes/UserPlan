@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Holiday",
+    "fr": "Congés",
+    "nl": "Vakantie",
+    "de": "Urlaub"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/holiday.svg",
+  "insightsTitleTrue": {
+    "en": "Holiday started",
+    "fr": "Début des congés",
+    "nl": "Vakantie begonnen",
+    "de": "Urlaub begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Holiday ended",
+    "fr": "Fin des congés",
+    "nl": "Vakantie beëindigd",
+    "de": "Urlaub beendet"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "title": {
+    "en": "Someone starts: …",
+    "fr": "Quelqu'un commence : …",
+    "nl": "Iemand begint: …",
+    "de": "Jemand beginnt: …"
+  },
+  "titleFormatted": {
+    "en": "Someone starts [[state]]",
+    "fr": "Quelqu'un commence [[state]]",
+    "nl": "Iemand begint met [[state]]",
+    "de": "Jemand beginnt [[state]]"
+  },
+  "hint": {
+    "en": "The first user enters this state (nobody was).",
+    "fr": "Le premier utilisateur passe dans cet état (personne ne l'était).",
+    "nl": "De eerste gebruiker komt in deze status (niemand was het).",
+    "de": "Der erste Benutzer wechselt in diesen Status (niemand war es)."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "State",
+        "fr": "État",
+        "nl": "Status",
+        "de": "Status"
+      },
+      "values": [
+        {
+          "id": "telework",
+          "title": {
+            "en": "telework",
+            "fr": "le télétravail",
+            "nl": "thuiswerk",
+            "de": "Homeoffice"
+          }
+        },
+        {
+          "id": "holiday",
+          "title": {
+            "en": "holiday",
+            "fr": "les congés",
+            "nl": "vakantie",
+            "de": "Urlaub"
+          }
+        },
+        {
+          "id": "asleep",
+          "title": {
+            "en": "sleep",
+            "fr": "le sommeil",
+            "nl": "slaap",
+            "de": "Schlaf"
+          }
+        },
+        {
+          "id": "present",
+          "title": {
+            "en": "presence",
+            "fr": "la présence",
+            "nl": "aanwezigheid",
+            "de": "Anwesenheit"
+          }
+        }
+      ]
+    }
+  ],
+  "tokens": [
+    {
+      "name": "user",
+      "type": "string",
+      "title": {
+        "en": "User",
+        "fr": "Utilisateur",
+        "nl": "Gebruiker",
+        "de": "Benutzer"
+      },
+      "example": "Christophe"
+    }
+  ]
+}

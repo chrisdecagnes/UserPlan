@@ -1,0 +1,61 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Status",
+    "fr": "État",
+    "nl": "Status",
+    "de": "Status"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/status.svg",
+  "values": [
+    {
+      "id": "home",
+      "title": {
+        "en": "At home",
+        "fr": "À la maison",
+        "nl": "Thuis",
+        "de": "Zu Hause"
+      }
+    },
+    {
+      "id": "telework",
+      "title": {
+        "en": "Working from home",
+        "fr": "En télétravail",
+        "nl": "Thuiswerken",
+        "de": "Im Homeoffice"
+      }
+    },
+    {
+      "id": "away",
+      "title": {
+        "en": "Out",
+        "fr": "Sorti",
+        "nl": "Weg",
+        "de": "Unterwegs"
+      }
+    },
+    {
+      "id": "holiday",
+      "title": {
+        "en": "On holiday",
+        "fr": "En congés",
+        "nl": "Met vakantie",
+        "de": "Im Urlaub"
+      }
+    },
+    {
+      "id": "asleep",
+      "title": {
+        "en": "Asleep",
+        "fr": "Endormi",
+        "nl": "Slaapt",
+        "de": "Schläft"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Telework",
+    "fr": "Télétravail",
+    "nl": "Thuiswerk",
+    "de": "Homeoffice"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/telework.svg",
+  "insightsTitleTrue": {
+    "en": "Telework started",
+    "fr": "Début du télétravail",
+    "nl": "Thuiswerk begonnen",
+    "de": "Homeoffice begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Telework ended",
+    "fr": "Fin du télétravail",
+    "nl": "Thuiswerk beëindigd",
+    "de": "Homeoffice beendet"
+  }
+}

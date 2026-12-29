@@ -1,0 +1,129 @@
+{
+  "id": "fr.cpistre.userplan",
+  "version": "1.0.1",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "UserPlan",
+    "fr": "UserPlan",
+    "nl": "UserPlan",
+    "de": "UserPlan"
+  },
+  "description": {
+    "en": "Telework, holidays, sleep and presence for each person, week by week",
+    "fr": "Télétravail, congés, sommeil et présence de chaque habitant, au fil de la semaine",
+    "nl": "Thuiswerk, vakantie, slaap en aanwezigheid per persoon, week na week",
+    "de": "Homeoffice, Urlaub, Schlaf und Anwesenheit jeder Person, Woche für Woche"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "presence",
+      "telework",
+      "work from home",
+      "holidays",
+      "sleep",
+      "schedule",
+      "users",
+      "school holidays"
+    ],
+    "fr": [
+      "présence",
+      "télétravail",
+      "congés",
+      "sommeil",
+      "programmation",
+      "utilisateurs",
+      "vacances scolaires",
+      "jours fériés"
+    ],
+    "nl": [
+      "aanwezigheid",
+      "thuiswerk",
+      "vakantie",
+      "slaap",
+      "schema",
+      "gebruikers",
+      "schoolvakanties",
+      "feestdagen"
+    ],
+    "de": [
+      "Anwesenheit",
+      "Homeoffice",
+      "Urlaub",
+      "Schlaf",
+      "Zeitplan",
+      "Benutzer",
+      "Schulferien",
+      "Feiertage"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#3B5BDB",
+  "images": {
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg",
+    "xlarge": "/assets/images/xlarge.jpg"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/UserPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/UserPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/UserPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getUsers": {
+      "method": "GET",
+      "path": "/users"
+    },
+    "putUser": {
+      "method": "PUT",
+      "path": "/users/:id"
+    },
+    "setOverride": {
+      "method": "POST",
+      "path": "/users/:id/override"
+    },
+    "clearOverride": {
+      "method": "DELETE",
+      "path": "/users/:id/override"
+    },
+    "getCalendar": {
+      "method": "GET",
+      "path": "/calendar"
+    },
+    "refreshSchool": {
+      "method": "POST",
+      "path": "/school/refresh"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "setHouseMode": {
+      "method": "PUT",
+      "path": "/house_mode"
+    },
+    "apply": {
+      "method": "POST",
+      "path": "/apply"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --c-text: var(--homey-text-color, #1d1d1f);
+      --c-light: var(--homey-text-color-light, #8a8a8e);
+      --c-line: var(--homey-line-color, rgba(128,128,128,.18));
+      --accent: #2E7D6B;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px 14px 6px; font-family: var(--homey-font-family, -apple-system, "Segoe UI", Roboto, sans-serif); color: var(--c-text); -webkit-tap-highlight-color: transparent; }
+    .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .mode { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: rgba(46,125,107,.16); color: var(--accent); white-space: nowrap; }
+    .mode.office { background: rgba(59,130,246,.16); color: #2563EB; }
+    .mode.holiday { background: rgba(229,154,47,.20); color: #B86A0A; }
+    .counts { font-size: 12px; color: var(--c-light); white-space: nowrap; }
+    .row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--c-line); }
+    .row:last-child { border-bottom: none; }
+    .av { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; background: rgba(37,99,235,.14); color: #2563EB; }
+    .av.remote { background: rgba(46,125,107,.18); color: var(--accent); }
+    .av.holiday { background: rgba(229,154,47,.22); color: #B86A0A; }
+    .av.off { background: rgba(128,128,128,.14); color: var(--c-light); }
+    .who { flex: 1; min-width: 0; }
+    .name { font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sub { font-size: 12px; color: var(--c-light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+    .ic { display: flex; gap: 7px; flex: none; }
+    .ic span { width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; font-size: 24px; background: rgba(128,128,128,.12); }
+    .ic .remote { background: rgba(46,125,107,.18); }
+    .ic .home { background: rgba(30,123,58,.16); }
+    .ic .away { background: rgba(59,130,246,.18); }
+    .ic .asleep { background: rgba(91,91,214,.20); }
+    .ic .holiday { background: rgba(229,154,47,.22); }
+    .ic .tap { cursor: pointer; }
+    .ic .tap:active { transform: scale(.92); }
+    .ic .forced { outline: 2px dashed currentColor; outline-offset: 2px; }
+    .empty { font-size: 13px; color: var(--c-light); text-align: center; padding: 16px 0; }
+  </style>
+</head>
+<body>
+  <div id="head" class="head" style="display:none"><span id="mode" class="mode"></span><span id="counts" class="counts"></span></div>
+  <div id="list"></div>
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const settings = Homey.getSettings() || {};
+      const showHeader = settings.show_header !== false;
+      const showNext = settings.show_next !== false;
+      const allowForce = settings.allow_force !== false;
+      const list = document.getElementById('list');
+      let data = null;
+      const t = (k, v) => { let s = Homey.__(k) || k; Object.entries(v || {}).forEach(([a, b]) => { s = s.split('__' + a + '__').join(b); }); return s; };
+      const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const initials = (n) => { const p = String(n || '?').trim().split(/[\s-]+/).filter(Boolean); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); };
+      function when(ms) {
+        try {
+          const d = new Date(ms);
+          const loc = t('settings.locale');
+          const key = d.toLocaleDateString('sv-SE', { timeZone: data.timezone });
+          const time = d.toLocaleTimeString(loc, { timeZone: data.timezone, hour: '2-digit', minute: '2-digit' });
+          return key === data.today ? time : d.toLocaleDateString(loc, { timeZone: data.timezone, weekday: 'short' }) + ' ' + time;
+        } catch (e) { return ''; }
+      }
+      function icon(u, state, cls, emoji, title) {
+        const forced = u.forced[state] ? ' forced' : '';
+        const tap = allowForce ? ' tap' : '';
+        return '<span class="' + cls + forced + tap + '" data-id="' + esc(u.id) + '" data-state="' + state + '" title="' + esc(title) + '">' + emoji + '</span>';
+      }
+      function nextText(u) {
+        if (!u.next) return '';
+        const lbl = {
+          telework: u.next.to ? t('ui.stateRemote') : t('ui.stateNoRemote'),
+          present: u.next.to ? t('state.home') : t('state.away'),
+          asleep: u.next.to ? t('state.asleep') : t('state.awake'),
+          holiday: u.next.to ? t('ui.stateHoliday') : t('ui.stateBack'),
+        }[u.next.state];
+        const ic = { telework: '💻', present: '🏠', asleep: '🌙', holiday: '🏖️' }[u.next.state];
+        return t('ui.nextAt', { when: when(u.next.at) }) + ' → ' + ic + ' ' + lbl;
+      }
+      function render(d) {
+        if (d) data = d;
+        if (!data) return;
+        const users = (data.users || []).filter((u) => !settings.only_remote || u.states.telework);
+        const head = document.getElementById('head');
+        head.style.display = showHeader ? 'flex' : 'none';
+        if (showHeader) {
+          const m = document.getElementById('mode');
+          m.className = 'mode ' + data.houseMode;
+          m.textContent = { auto: '🤖 ', office: '🏢 ', holiday: '🏖️ ' }[data.houseMode] + t({ auto: 'ui.modeAuto', office: 'ui.modeOffice', holiday: 'ui.modeHoliday' }[data.houseMode]);
+          const all = data.users || [];
+          const n = (k) => all.filter((u) => u.states[k]).length;
+          document.getElementById('counts').textContent = '💻 ' + n('telework') + ' · 🏠 ' + n('present') + ' · 🌙 ' + n('asleep');
+        }
+        if (!users.length) {
+          list.innerHTML = '<div class="empty">' + esc(t(settings.only_remote ? 'widget.emptyRemote' : 'widget.empty')) + '</div>';
+        } else {
+          list.innerHTML = users.map((u) => {
+            const s = u.states;
+            let cls = 'office';
+            if (!u.enabled) cls = 'off'; else if (s.holiday) cls = 'holiday'; else if (s.telework || s.present) cls = 'remote';
+            const work = s.holiday ? icon(u, 'holiday', 'holiday', '🏖️', t('ui.stateHoliday'))
+              : s.telework ? icon(u, 'telework', 'remote', '💻', t('ui.stateRemote'))
+                : icon(u, 'telework', '', u.dayOff ? '➖' : '🏢', u.dayOff ? t('ui.stateOff') : t('ui.stateOffice'));
+            const pres = s.present ? icon(u, 'present', 'home', '🏠', t('state.home')) : icon(u, 'present', 'away', '🚶', t('state.away'));
+            const slp = s.asleep ? icon(u, 'asleep', 'asleep', '🌙', t('state.asleep')) : icon(u, 'asleep', '', '☀️', t('state.awake'));
+            const sub = showNext ? '<div class="sub">' + esc(nextText(u) || t('ui.noChange')) + '</div>' : '';
+            return '<div class="row"><span class="av ' + cls + '">' + esc(initials(u.name)) + '</span>'
+              + '<div class="who"><div class="name">' + esc(u.name) + '</div>' + sub + '</div>'
+              + '<span class="ic">' + work + pres + slp + '</span></div>';
+          }).join('');
+        }
+        Homey.setHeight(Math.max(80, document.body.scrollHeight));
+      }
+      list.addEventListener('click', (e) => {
+        const el = e.target.closest('.tap');
+        if (!el) return;
+        if (Homey.hapticFeedback) Homey.hapticFeedback();
+        Homey.api('POST', '/users/' + encodeURIComponent(el.dataset.id) + '/force', { state: el.dataset.state }).then(render).catch(console.error);
+      });
+      const refresh = () => Homey.api('GET', '/status').then(render).catch(console.error);
+      Homey.on('statusChanged', render);
+      setInterval(refresh, 60 * 1000);
+      Homey.api('GET', '/status')
+        .then((d) => { render(d); Homey.ready(); })
+        .catch((err) => { console.error(err); Homey.ready(); });
+    }
+  </script>
+</body>
+</html>

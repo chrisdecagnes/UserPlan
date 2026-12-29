@@ -1,0 +1,1554 @@
+{
+  "_comment": "Ce fichier est généré depuis .homeycompose, ne pas modifier directement.",
+  "id": "fr.cpistre.userplan",
+  "version": "1.0.1",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "UserPlan",
+    "fr": "UserPlan",
+    "nl": "UserPlan",
+    "de": "UserPlan"
+  },
+  "description": {
+    "en": "Telework, holidays, sleep and presence for each person, week by week",
+    "fr": "Télétravail, congés, sommeil et présence de chaque habitant, au fil de la semaine",
+    "nl": "Thuiswerk, vakantie, slaap en aanwezigheid per persoon, week na week",
+    "de": "Homeoffice, Urlaub, Schlaf und Anwesenheit jeder Person, Woche für Woche"
+  },
+  "category": [
+    "tools"
+  ],
+  "tags": {
+    "en": [
+      "presence",
+      "telework",
+      "work from home",
+      "holidays",
+      "sleep",
+      "schedule",
+      "users",
+      "school holidays"
+    ],
+    "fr": [
+      "présence",
+      "télétravail",
+      "congés",
+      "sommeil",
+      "programmation",
+      "utilisateurs",
+      "vacances scolaires",
+      "jours fériés"
+    ],
+    "nl": [
+      "aanwezigheid",
+      "thuiswerk",
+      "vakantie",
+      "slaap",
+      "schema",
+      "gebruikers",
+      "schoolvakanties",
+      "feestdagen"
+    ],
+    "de": [
+      "Anwesenheit",
+      "Homeoffice",
+      "Urlaub",
+      "Schlaf",
+      "Zeitplan",
+      "Benutzer",
+      "Schulferien",
+      "Feiertage"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#3B5BDB",
+  "images": {
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg",
+    "xlarge": "/assets/images/xlarge.jpg"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/UserPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/UserPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/UserPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getUsers": {
+      "method": "GET",
+      "path": "/users"
+    },
+    "putUser": {
+      "method": "PUT",
+      "path": "/users/:id"
+    },
+    "setOverride": {
+      "method": "POST",
+      "path": "/users/:id/override"
+    },
+    "clearOverride": {
+      "method": "DELETE",
+      "path": "/users/:id/override"
+    },
+    "getCalendar": {
+      "method": "GET",
+      "path": "/calendar"
+    },
+    "refreshSchool": {
+      "method": "POST",
+      "path": "/school/refresh"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "setHouseMode": {
+      "method": "PUT",
+      "path": "/house_mode"
+    },
+    "apply": {
+      "method": "POST",
+      "path": "/apply"
+    }
+  },
+  "capabilities": {
+    "userplan_asleep": {
+      "type": "boolean",
+      "title": {
+        "en": "Asleep",
+        "fr": "Endormi",
+        "nl": "Slaapt",
+        "de": "Schläft"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/asleep.svg",
+      "insightsTitleTrue": {
+        "en": "Fell asleep",
+        "fr": "Endormi",
+        "nl": "In slaap gevallen",
+        "de": "Eingeschlafen"
+      },
+      "insightsTitleFalse": {
+        "en": "Woke up",
+        "fr": "Réveillé",
+        "nl": "Wakker geworden",
+        "de": "Aufgewacht"
+      }
+    },
+    "userplan_holiday": {
+      "type": "boolean",
+      "title": {
+        "en": "Holiday",
+        "fr": "Congés",
+        "nl": "Vakantie",
+        "de": "Urlaub"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/holiday.svg",
+      "insightsTitleTrue": {
+        "en": "Holiday started",
+        "fr": "Début des congés",
+        "nl": "Vakantie begonnen",
+        "de": "Urlaub begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Holiday ended",
+        "fr": "Fin des congés",
+        "nl": "Vakantie beëindigd",
+        "de": "Urlaub beendet"
+      }
+    },
+    "userplan_present": {
+      "type": "boolean",
+      "title": {
+        "en": "Present",
+        "fr": "Présent",
+        "nl": "Aanwezig",
+        "de": "Anwesend"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/present.svg",
+      "insightsTitleTrue": {
+        "en": "Arrived",
+        "fr": "Arrivé",
+        "nl": "Aangekomen",
+        "de": "Angekommen"
+      },
+      "insightsTitleFalse": {
+        "en": "Left",
+        "fr": "Parti",
+        "nl": "Vertrokken",
+        "de": "Gegangen"
+      }
+    },
+    "userplan_status": {
+      "type": "enum",
+      "title": {
+        "en": "Status",
+        "fr": "État",
+        "nl": "Status",
+        "de": "Status"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/status.svg",
+      "values": [
+        {
+          "id": "home",
+          "title": {
+            "en": "At home",
+            "fr": "À la maison",
+            "nl": "Thuis",
+            "de": "Zu Hause"
+          }
+        },
+        {
+          "id": "telework",
+          "title": {
+            "en": "Working from home",
+            "fr": "En télétravail",
+            "nl": "Thuiswerken",
+            "de": "Im Homeoffice"
+          }
+        },
+        {
+          "id": "away",
+          "title": {
+            "en": "Out",
+            "fr": "Sorti",
+            "nl": "Weg",
+            "de": "Unterwegs"
+          }
+        },
+        {
+          "id": "holiday",
+          "title": {
+            "en": "On holiday",
+            "fr": "En congés",
+            "nl": "Met vakantie",
+            "de": "Im Urlaub"
+          }
+        },
+        {
+          "id": "asleep",
+          "title": {
+            "en": "Asleep",
+            "fr": "Endormi",
+            "nl": "Slaapt",
+            "de": "Schläft"
+          }
+        }
+      ]
+    },
+    "userplan_telework": {
+      "type": "boolean",
+      "title": {
+        "en": "Telework",
+        "fr": "Télétravail",
+        "nl": "Thuiswerk",
+        "de": "Homeoffice"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/telework.svg",
+      "insightsTitleTrue": {
+        "en": "Telework started",
+        "fr": "Début du télétravail",
+        "nl": "Thuiswerk begonnen",
+        "de": "Homeoffice begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Telework ended",
+        "fr": "Fin du télétravail",
+        "nl": "Thuiswerk beëindigd",
+        "de": "Homeoffice beendet"
+      }
+    }
+  },
+  "drivers": [
+    {
+      "id": "user",
+      "name": {
+        "en": "User",
+        "fr": "Utilisateur",
+        "nl": "Gebruiker",
+        "de": "Benutzer"
+      },
+      "class": "other",
+      "capabilities": [
+        "userplan_status",
+        "userplan_present",
+        "userplan_telework",
+        "userplan_holiday",
+        "userplan_asleep"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [],
+      "images": {
+        "small": "/drivers/user/assets/images/small.png",
+        "large": "/drivers/user/assets/images/large.png",
+        "xlarge": "/drivers/user/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ],
+  "widgets": {
+    "statut-maison": {
+      "name": {
+        "en": "Home status",
+        "fr": "Statut maison",
+        "nl": "Huisstatus",
+        "de": "Hausstatus"
+      },
+      "height": 180,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "show_header",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show the house mode and counters",
+            "fr": "Afficher le mode général et les compteurs",
+            "nl": "Huismodus en tellers tonen",
+            "de": "Hausmodus und Zähler anzeigen"
+          }
+        },
+        {
+          "id": "show_next",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show the next change",
+            "fr": "Afficher le prochain changement",
+            "nl": "Volgende wijziging tonen",
+            "de": "Nächste Änderung anzeigen"
+          }
+        },
+        {
+          "id": "only_remote",
+          "type": "checkbox",
+          "value": false,
+          "title": {
+            "en": "Only show users teleworking",
+            "fr": "N’afficher que les utilisateurs en télétravail",
+            "nl": "Alleen thuiswerkers tonen",
+            "de": "Nur Benutzer im Homeoffice anzeigen"
+          }
+        },
+        {
+          "id": "allow_force",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Tap an icon to force the state",
+            "fr": "Toucher une icône force l’état",
+            "nl": "Tik op een pictogram om de status te forceren",
+            "de": "Symbol antippen erzwingt den Zustand"
+          }
+        }
+      ],
+      "api": {
+        "getStatus": {
+          "method": "GET",
+          "path": "/status"
+        },
+        "force": {
+          "method": "POST",
+          "path": "/users/:id/force"
+        }
+      }
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "nobody_left",
+        "title": {
+          "en": "Nobody anymore: …",
+          "fr": "Plus personne : …",
+          "nl": "Niemand meer: …",
+          "de": "Niemand mehr: …"
+        },
+        "titleFormatted": {
+          "en": "Nobody anymore for [[state]]",
+          "fr": "Plus personne pour [[state]]",
+          "nl": "Niemand meer voor [[state]]",
+          "de": "Niemand mehr für [[state]]"
+        },
+        "hint": {
+          "en": "The last user leaves this state.",
+          "fr": "Le dernier utilisateur quitte cet état.",
+          "nl": "De laatste gebruiker verlaat deze status.",
+          "de": "Der letzte Benutzer verlässt diesen Status."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "user",
+            "type": "string",
+            "title": {
+              "en": "User",
+              "fr": "Utilisateur",
+              "nl": "Gebruiker",
+              "de": "Benutzer"
+            },
+            "example": "Christophe"
+          }
+        ]
+      },
+      {
+        "id": "someone_started",
+        "title": {
+          "en": "Someone starts: …",
+          "fr": "Quelqu'un commence : …",
+          "nl": "Iemand begint: …",
+          "de": "Jemand beginnt: …"
+        },
+        "titleFormatted": {
+          "en": "Someone starts [[state]]",
+          "fr": "Quelqu'un commence [[state]]",
+          "nl": "Iemand begint met [[state]]",
+          "de": "Jemand beginnt [[state]]"
+        },
+        "hint": {
+          "en": "The first user enters this state (nobody was).",
+          "fr": "Le premier utilisateur passe dans cet état (personne ne l'était).",
+          "nl": "De eerste gebruiker komt in deze status (niemand was het).",
+          "de": "Der erste Benutzer wechselt in diesen Status (niemand war es)."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "user",
+            "type": "string",
+            "title": {
+              "en": "User",
+              "fr": "Utilisateur",
+              "nl": "Gebruiker",
+              "de": "Benutzer"
+            },
+            "example": "Christophe"
+          }
+        ]
+      },
+      {
+        "id": "state_changed",
+        "title": {
+          "en": "A state changes",
+          "fr": "Un état change",
+          "nl": "Een status verandert",
+          "de": "Ein Status ändert sich"
+        },
+        "titleFormatted": {
+          "en": "[[change]] [[state]]",
+          "fr": "[[change]] [[state]]",
+          "nl": "[[change]] [[state]]",
+          "de": "[[change]] [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "change",
+            "title": {
+              "en": "Change",
+              "fr": "Changement",
+              "nl": "Wijziging",
+              "de": "Änderung"
+            },
+            "values": [
+              {
+                "id": "start",
+                "title": {
+                  "en": "starts",
+                  "fr": "commence",
+                  "nl": "begint",
+                  "de": "beginnt"
+                }
+              },
+              {
+                "id": "stop",
+                "title": {
+                  "en": "stops",
+                  "fr": "termine",
+                  "nl": "stopt",
+                  "de": "beendet"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "user",
+            "type": "string",
+            "title": {
+              "en": "User",
+              "fr": "Utilisateur",
+              "nl": "Gebruiker",
+              "de": "Benutzer"
+            },
+            "example": "Christophe"
+          }
+        ]
+      },
+      {
+        "id": "status_changed",
+        "title": {
+          "en": "The status summary changes",
+          "fr": "Le résumé de l'état change",
+          "nl": "De statussamenvatting verandert",
+          "de": "Die Statusübersicht ändert sich"
+        },
+        "tokens": [
+          {
+            "name": "status",
+            "type": "string",
+            "title": {
+              "en": "Status",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "example": "À la maison"
+          },
+          {
+            "name": "user",
+            "type": "string",
+            "title": {
+              "en": "User",
+              "fr": "Utilisateur",
+              "nl": "Gebruiker",
+              "de": "Benutzer"
+            },
+            "example": "Christophe"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "anyone_is",
+        "title": {
+          "en": "At least one user !{{is|is not}} …",
+          "fr": "Au moins un utilisateur !{{est|n'est pas}} …",
+          "nl": "Minstens één gebruiker !{{is|is niet}} …",
+          "de": "Mindestens ein Benutzer !{{ist|ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "At least one user !{{is|is not}} [[state]]",
+          "fr": "Au moins un utilisateur !{{est|n'est pas}} [[state]]",
+          "nl": "Minstens één gebruiker !{{is|is niet}} [[state]]",
+          "de": "Mindestens ein Benutzer !{{ist|ist nicht}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "working from home",
+                  "fr": "en télétravail",
+                  "nl": "aan het thuiswerken",
+                  "de": "im Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "on holiday",
+                  "fr": "en congés",
+                  "nl": "met vakantie",
+                  "de": "im Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "asleep",
+                  "fr": "endormi",
+                  "nl": "in slaap",
+                  "de": "am Schlafen"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "home",
+                  "fr": "présent",
+                  "nl": "thuis",
+                  "de": "zu Hause"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "house_mode_is",
+        "title": {
+          "en": "The house mode !{{is|is not}} …",
+          "fr": "Le mode général !{{est|n'est pas}} …",
+          "nl": "De huismodus !{{is|is niet}} …",
+          "de": "Der Hausmodus !{{ist|ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "The house mode !{{is|is not}} [[mode]]",
+          "fr": "Le mode général !{{est|n'est pas}} [[mode]]",
+          "nl": "De huismodus !{{is|is niet}} [[mode]]",
+          "de": "Der Hausmodus !{{ist|ist nicht}} [[mode]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "fr": "Mode",
+              "nl": "Modus",
+              "de": "Modus"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic",
+                  "fr": "Automatique",
+                  "nl": "Automatisch",
+                  "de": "Automatisch"
+                }
+              },
+              {
+                "id": "office",
+                "title": {
+                  "en": "Office (no telework)",
+                  "fr": "Bureau (pas de télétravail)",
+                  "nl": "Kantoor (geen thuiswerk)",
+                  "de": "Büro (kein Homeoffice)"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "Holidays (everyone)",
+                  "fr": "Vacances (tout le monde)",
+                  "nl": "Vakantie (iedereen)",
+                  "de": "Urlaub (alle)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "is_public_holiday",
+        "title": {
+          "en": "Today !{{is|is not}} a public holiday",
+          "fr": "Aujourd'hui !{{est|n'est pas}} un jour férié",
+          "nl": "Vandaag !{{is|is geen}} een feestdag",
+          "de": "Heute !{{ist|ist kein}} Feiertag"
+        }
+      },
+      {
+        "id": "is_school_holiday",
+        "title": {
+          "en": "Today !{{is|is not}} a school holiday",
+          "fr": "Aujourd'hui !{{est|n'est pas}} un jour de vacances scolaires",
+          "nl": "Vandaag !{{is|is geen}} schoolvakantie",
+          "de": "Heute !{{sind|sind keine}} Schulferien"
+        },
+        "hint": {
+          "en": "Zone chosen in UserPlan's settings.",
+          "fr": "Zone choisie dans les réglages de UserPlan.",
+          "nl": "Zone gekozen in de instellingen van UserPlan.",
+          "de": "In den Einstellungen von UserPlan gewählte Zone."
+        }
+      },
+      {
+        "id": "is_state",
+        "title": {
+          "en": "!{{Is|Is not}} …",
+          "fr": "!{{Est|N'est pas}} …",
+          "nl": "!{{Is|Is niet}} …",
+          "de": "!{{Ist|Ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "!{{is|is not}} [[state]]",
+          "fr": "!{{est|n'est pas}} [[state]]",
+          "nl": "!{{is|is niet}} [[state]]",
+          "de": "!{{ist|ist nicht}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "working from home",
+                  "fr": "en télétravail",
+                  "nl": "aan het thuiswerken",
+                  "de": "im Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "on holiday",
+                  "fr": "en congés",
+                  "nl": "met vakantie",
+                  "de": "im Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "asleep",
+                  "fr": "endormi",
+                  "nl": "in slaap",
+                  "de": "am Schlafen"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "home",
+                  "fr": "présent",
+                  "nl": "thuis",
+                  "de": "zu Hause"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_house_mode",
+        "title": {
+          "en": "Set the house mode",
+          "fr": "Changer le mode général",
+          "nl": "Huismodus instellen",
+          "de": "Hausmodus einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set the house mode to [[mode]]",
+          "fr": "Passer le mode général en [[mode]]",
+          "nl": "Huismodus instellen op [[mode]]",
+          "de": "Hausmodus auf [[mode]] setzen"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "fr": "Mode",
+              "nl": "Modus",
+              "de": "Modus"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic",
+                  "fr": "Automatique",
+                  "nl": "Automatisch",
+                  "de": "Automatisch"
+                }
+              },
+              {
+                "id": "office",
+                "title": {
+                  "en": "Office (no telework)",
+                  "fr": "Bureau (pas de télétravail)",
+                  "nl": "Kantoor (geen thuiswerk)",
+                  "de": "Büro (kein Homeoffice)"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "Holidays (everyone)",
+                  "fr": "Vacances (tout le monde)",
+                  "nl": "Vakantie (iedereen)",
+                  "de": "Urlaub (alle)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_state",
+        "title": {
+          "en": "Force a state",
+          "fr": "Forcer un état",
+          "nl": "Een status forceren",
+          "de": "Einen Status erzwingen"
+        },
+        "titleFormatted": {
+          "en": "Force [[state]] [[value]] [[until]]",
+          "fr": "Forcer [[state]] : [[value]] [[until]]",
+          "nl": "[[state]] forceren: [[value]] [[until]]",
+          "de": "[[state]] erzwingen: [[value]] [[until]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "nl": "Waarde",
+              "de": "Wert"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "yes",
+                  "fr": "oui",
+                  "nl": "ja",
+                  "de": "ja"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "no",
+                  "fr": "non",
+                  "nl": "nee",
+                  "de": "nein"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "until",
+            "title": {
+              "en": "Until",
+              "fr": "Jusqu'à",
+              "nl": "Tot",
+              "de": "Bis"
+            },
+            "values": [
+              {
+                "id": "next",
+                "title": {
+                  "en": "until the schedule's next change",
+                  "fr": "jusqu'au prochain changement du programme",
+                  "nl": "tot de volgende wijziging van het schema",
+                  "de": "bis zur nächsten Änderung des Zeitplans"
+                }
+              },
+              {
+                "id": "midnight",
+                "title": {
+                  "en": "until midnight",
+                  "fr": "jusqu'à minuit",
+                  "nl": "tot middernacht",
+                  "de": "bis Mitternacht"
+                }
+              },
+              {
+                "id": "forever",
+                "title": {
+                  "en": "until further notice",
+                  "fr": "jusqu'à nouvel ordre",
+                  "nl": "tot nader order",
+                  "de": "bis auf Weiteres"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_state_hours",
+        "title": {
+          "en": "Force a state for…",
+          "fr": "Forcer un état pendant…",
+          "nl": "Een status forceren gedurende…",
+          "de": "Einen Status erzwingen für…"
+        },
+        "titleFormatted": {
+          "en": "Force [[state]] [[value]] for [[hours]] h",
+          "fr": "Forcer [[state]] : [[value]] pendant [[hours]] h",
+          "nl": "[[state]] forceren: [[value]] gedurende [[hours]] u",
+          "de": "[[state]] erzwingen: [[value]] für [[hours]] Std."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "nl": "Waarde",
+              "de": "Wert"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "yes",
+                  "fr": "oui",
+                  "nl": "ja",
+                  "de": "ja"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "no",
+                  "fr": "non",
+                  "nl": "nee",
+                  "de": "nein"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "min": 0.25,
+            "max": 336,
+            "step": 0.25,
+            "placeholder": {
+              "en": "hours",
+              "fr": "heures",
+              "nl": "uren",
+              "de": "Stunden"
+            }
+          }
+        ]
+      },
+      {
+        "id": "set_state_date",
+        "title": {
+          "en": "Force a state until a date",
+          "fr": "Forcer un état jusqu'à une date",
+          "nl": "Een status forceren tot een datum",
+          "de": "Einen Status bis zu einem Datum erzwingen"
+        },
+        "titleFormatted": {
+          "en": "Force [[state]] [[value]] until the end of [[date]]",
+          "fr": "Forcer [[state]] : [[value]] jusqu'au [[date]] inclus",
+          "nl": "[[state]] forceren: [[value]] tot en met [[date]]",
+          "de": "[[state]] erzwingen: [[value]] bis einschließlich [[date]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "State",
+              "fr": "État",
+              "nl": "Status",
+              "de": "Status"
+            },
+            "values": [
+              {
+                "id": "telework",
+                "title": {
+                  "en": "telework",
+                  "fr": "le télétravail",
+                  "nl": "thuiswerk",
+                  "de": "Homeoffice"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "holiday",
+                  "fr": "les congés",
+                  "nl": "vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "asleep",
+                "title": {
+                  "en": "sleep",
+                  "fr": "le sommeil",
+                  "nl": "slaap",
+                  "de": "Schlaf"
+                }
+              },
+              {
+                "id": "present",
+                "title": {
+                  "en": "presence",
+                  "fr": "la présence",
+                  "nl": "aanwezigheid",
+                  "de": "Anwesenheit"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "value",
+            "title": {
+              "en": "Value",
+              "fr": "Valeur",
+              "nl": "Waarde",
+              "de": "Wert"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "yes",
+                  "fr": "oui",
+                  "nl": "ja",
+                  "de": "ja"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "no",
+                  "fr": "non",
+                  "nl": "nee",
+                  "de": "nein"
+                }
+              }
+            ]
+          },
+          {
+            "type": "date",
+            "name": "date"
+          }
+        ]
+      },
+      {
+        "id": "resume",
+        "title": {
+          "en": "Back to schedule",
+          "fr": "Revenir au programme",
+          "nl": "Terug naar schema",
+          "de": "Zurück zum Zeitplan"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          }
+        ]
+      },
+      {
+        "id": "add_holiday",
+        "title": {
+          "en": "Add a holiday",
+          "fr": "Ajouter des congés",
+          "nl": "Vakantie toevoegen",
+          "de": "Urlaub hinzufügen"
+        },
+        "titleFormatted": {
+          "en": "Add a holiday from [[from]] to [[to]], travelling: [[travel]]",
+          "fr": "Ajouter des congés du [[from]] au [[to]], voyage : [[travel]]",
+          "nl": "Vakantie toevoegen van [[from]] tot [[to]], op reis: [[travel]]",
+          "de": "Urlaub vom [[from]] bis [[to]] hinzufügen, verreist: [[travel]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "date",
+            "name": "from"
+          },
+          {
+            "type": "date",
+            "name": "to"
+          },
+          {
+            "type": "dropdown",
+            "name": "travel",
+            "values": [
+              {
+                "id": "no",
+                "title": {
+                  "en": "no",
+                  "fr": "non",
+                  "nl": "nee",
+                  "de": "nein"
+                }
+              },
+              {
+                "id": "yes",
+                "title": {
+                  "en": "yes (away)",
+                  "fr": "oui (absent)",
+                  "nl": "ja (weg)",
+                  "de": "ja (abwesend)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_user_mode",
+        "title": {
+          "en": "Set the user mode",
+          "fr": "Changer le mode de l’utilisateur",
+          "nl": "Gebruikersmodus instellen",
+          "de": "Benutzermodus einstellen"
+        },
+        "titleFormatted": {
+          "en": "Set the mode to [[mode]]",
+          "fr": "Passer en mode [[mode]]",
+          "nl": "Modus instellen op [[mode]]",
+          "de": "Modus auf [[mode]] setzen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "title": {
+              "en": "Mode",
+              "fr": "Mode",
+              "nl": "Modus",
+              "de": "Modus"
+            },
+            "values": [
+              {
+                "id": "auto",
+                "title": {
+                  "en": "Automatic",
+                  "fr": "Automatique",
+                  "nl": "Automatisch",
+                  "de": "Automatisch"
+                }
+              },
+              {
+                "id": "office",
+                "title": {
+                  "en": "Office",
+                  "fr": "Bureau",
+                  "nl": "Kantoor",
+                  "de": "Büro"
+                }
+              },
+              {
+                "id": "holiday",
+                "title": {
+                  "en": "Holidays",
+                  "fr": "Vacances",
+                  "nl": "Vakantie",
+                  "de": "Urlaub"
+                }
+              },
+              {
+                "id": "telework",
+                "title": {
+                  "en": "Telework",
+                  "fr": "Télétravail",
+                  "nl": "Thuiswerk",
+                  "de": "Homeoffice"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_enabled",
+        "title": {
+          "en": "Turn the schedule on or off",
+          "fr": "Activer ou désactiver la programmation",
+          "nl": "Schema aan- of uitzetten",
+          "de": "Zeitplan ein- oder ausschalten"
+        },
+        "titleFormatted": {
+          "en": "Schedule: [[enabled]]",
+          "fr": "Programmation : [[enabled]]",
+          "nl": "Schema: [[enabled]]",
+          "de": "Zeitplan: [[enabled]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=user"
+          },
+          {
+            "type": "dropdown",
+            "name": "enabled",
+            "title": {
+              "en": "Schedule",
+              "fr": "Programmation",
+              "nl": "Schema",
+              "de": "Zeitplan"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "fr": "activée",
+                  "nl": "aan",
+                  "de": "ein"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "fr": "désactivée",
+                  "nl": "uit",
+                  "de": "aus"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

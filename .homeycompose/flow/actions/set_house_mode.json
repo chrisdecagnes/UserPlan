@@ -1,0 +1,55 @@
+{
+  "title": {
+    "en": "Set the house mode",
+    "fr": "Changer le mode général",
+    "nl": "Huismodus instellen",
+    "de": "Hausmodus einstellen"
+  },
+  "titleFormatted": {
+    "en": "Set the house mode to [[mode]]",
+    "fr": "Passer le mode général en [[mode]]",
+    "nl": "Huismodus instellen op [[mode]]",
+    "de": "Hausmodus auf [[mode]] setzen"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "title": {
+        "en": "Mode",
+        "fr": "Mode",
+        "nl": "Modus",
+        "de": "Modus"
+      },
+      "values": [
+        {
+          "id": "auto",
+          "title": {
+            "en": "Automatic",
+            "fr": "Automatique",
+            "nl": "Automatisch",
+            "de": "Automatisch"
+          }
+        },
+        {
+          "id": "office",
+          "title": {
+            "en": "Office (no telework)",
+            "fr": "Bureau (pas de télétravail)",
+            "nl": "Kantoor (geen thuiswerk)",
+            "de": "Büro (kein Homeoffice)"
+          }
+        },
+        {
+          "id": "holiday",
+          "title": {
+            "en": "Holidays (everyone)",
+            "fr": "Vacances (tout le monde)",
+            "nl": "Vakantie (iedereen)",
+            "de": "Urlaub (alle)"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Present",
+    "fr": "Présent",
+    "nl": "Aanwezig",
+    "de": "Anwesend"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/present.svg",
+  "insightsTitleTrue": {
+    "en": "Arrived",
+    "fr": "Arrivé",
+    "nl": "Aangekomen",
+    "de": "Angekommen"
+  },
+  "insightsTitleFalse": {
+    "en": "Left",
+    "fr": "Parti",
+    "nl": "Vertrokken",
+    "de": "Gegangen"
+  }
+}

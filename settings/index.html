@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <div><h1>UserPlan</h1><div class="ver" id="ver"></div></div>
+    <div role="button" tabindex="0" class="save" id="save" data-title="settings.save">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M8 3v5h7V3"/><rect x="8" y="13" width="8" height="6" rx="1"/></svg>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div role="button" tabindex="0" class="tabbtn on" data-tab="overview" data-icon="📊" data-t="ui.tabOverview"></div>
+    <div role="button" tabindex="0" class="tabbtn" data-tab="users" data-icon="👥" data-t="ui.tabUsers"></div>
+    <div role="button" tabindex="0" class="tabbtn" data-tab="settings" data-icon="⚙️" data-t="ui.tabSettings"></div>
+  </div>
+
+  <!-- Aperçu -->
+  <div class="tab on" id="tab-overview">
+    <div class="card">
+      <p class="label" data-icon="🎛️" data-t="ui.mode"></p>
+      <div class="chips" id="modes"></div>
+      <p class="hint" id="modeHint"></p>
+      <div class="pills" id="pills"></div>
+      <div role="button" tabindex="0" class="big" id="apply" data-t="ui.apply"></div>
+    </div>
+    <p class="section" data-t="ui.users"></p>
+    <div id="overviewList"></div>
+    <p class="tip" data-t="ui.tapTip"></p>
+  </div>
+
+  <!-- Utilisateurs -->
+  <div class="tab" id="tab-users">
+    <div id="editors"></div>
+    <div role="button" tabindex="0" class="add" id="add" data-icon="➕" data-t="ui.addUser"></div>
+    <p class="tip hidden" id="addHint" data-t="ui.addHint"></p>
+  </div>
+
+  <!-- Réglages -->
+  <div class="tab" id="tab-settings">
+    <div class="card">
+      <p class="label" data-icon="🏫" data-t="ui.sSchool"></p>
+      <div class="frow">
+        <label class="field" for="zone" data-t="ui.sZone"></label>
+        <select id="zone"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="Corse">Corse</option></select>
+      </div>
+      <label class="check"><input type="checkbox" id="alsace"><span data-t="ui.sAlsace"></span></label>
+      <p class="tip" id="schoolStatus"></p>
+      <div role="button" tabindex="0" class="link" id="schoolRefresh" data-icon="↻" data-t="ui.sRefresh"></div>
+    </div>
+
+    <div class="card">
+      <p class="label" data-icon="📅" id="calTitle"></p>
+      <div id="calendar"></div>
+    </div>
+
+    <div class="card">
+      <p class="label" data-icon="💾" data-t="ui.sBackup"></p>
+      <p class="text" data-t="ui.sBackupText"></p>
+      <textarea id="backup" rows="6" spellcheck="false"></textarea>
+      <div class="btns"><div role="button" tabindex="0" class="btn2 red" id="restore" data-icon="♻️" data-t="ui.sRestore"></div></div>
+    </div>
+
+    <div class="card"><p class="label" data-icon="📱" data-t="ui.sDevices"></p><p class="text" data-t="ui.sDevicesText"></p></div>
+    <div class="card"><p class="label" data-icon="ℹ️" data-t="ui.sAbout"></p><p class="text" data-t="ui.sAboutText"></p></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>
